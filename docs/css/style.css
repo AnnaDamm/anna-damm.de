@@ -16,6 +16,8 @@
   --color-icon-dark: #a0a7ae;
   --color-icon-hover-light: #565e64;
   --color-icon-hover-dark: #d0d4d8;
+  --color-avatar-bg-light: #e6ebf2;
+  --color-avatar-bg-dark: #3a4048;
 
   /* Fallback für Browser ohne light-dark() */
   --color-bg: var(--color-bg-light);
@@ -24,6 +26,7 @@
   --color-link-hover: var(--color-link-hover-light);
   --color-icon: var(--color-icon-light);
   --color-icon-hover: var(--color-icon-hover-light);
+  --color-avatar-bg: var(--color-avatar-bg-light);
 
   @media (prefers-color-scheme: dark) {
     --color-bg: var(--color-bg-dark);
@@ -32,6 +35,7 @@
     --color-link-hover: var(--color-link-hover-dark);
     --color-icon: var(--color-icon-dark);
     --color-icon-hover: var(--color-icon-hover-dark);
+    --color-avatar-bg: var(--color-avatar-bg-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -41,6 +45,7 @@
     --color-link-hover: light-dark(var(--color-link-hover-light), var(--color-link-hover-dark));
     --color-icon: light-dark(var(--color-icon-light), var(--color-icon-dark));
     --color-icon-hover: light-dark(var(--color-icon-hover-light), var(--color-icon-hover-dark));
+    --color-avatar-bg: light-dark(var(--color-avatar-bg-light), var(--color-avatar-bg-dark));
   }
 
   --font-body: system-ui, sans-serif;
@@ -116,6 +121,7 @@
     margin-inline: auto;
     margin-block-end: var(--space-m);
     border-radius: 50%;
+    background-color: var(--color-avatar-bg);
   }
 
   .social-links {
