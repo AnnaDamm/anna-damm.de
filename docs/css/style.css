@@ -1,0 +1,109 @@
+/* Grundlayout */
+html,
+body {
+  font-family: sans-serif;
+  background-color: #fff;
+  color: #000;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+a:hover {
+  color: #0a58ca;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+main {
+  margin-top: 8vh;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: .75rem;
+  padding-right: .75rem;
+  max-width: 100%;
+  text-align: center;
+  font-size: calc(1.275rem + .3vw);
+}
+
+@media (min-width: 576px) {
+  main {
+    max-width: 540px;
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 992px) {
+  main {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  main {
+    max-width: 1140px;
+  }
+}
+
+@media (min-width: 1400px) {
+  main {
+    max-width: 1320px;
+  }
+}
+
+/* Startseite */
+.avatar {
+  border-radius: 50%;
+  margin-bottom: 2rem;
+}
+
+/* Footer */
+footer .social-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+footer .social-links li:not(:first-child) {
+  margin-left: 1rem;
+}
+
+footer .social-links a {
+  color: #6c757d;
+}
+
+footer .social-links a:hover {
+  color: #565e64;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background-color: #212121;
+    color: #eee;
+  }
+
+  a {
+    color: #82aeef;
+  }
+
+  a:hover {
+    color: #afbbcc;
+  }
+}

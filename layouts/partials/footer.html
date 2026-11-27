@@ -1,6 +1,0 @@
-<footer>
-  {{ partial "social.html" . }}
-</footer>
-{{- range .Site.Params.custom_js -}}
-  <script src="{{ $.Site.BaseURL }}{{ . }}"></script>
-{{ end }}
