@@ -1,109 +1,138 @@
-/* Grundlayout */
-html,
-body {
-  font-family: sans-serif;
-  background-color: #fff;
-  color: #000;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-}
+@layer reset, base, components;
 
-a {
-  text-decoration: none;
-  color: #007bff;
-}
+/* ---------- Design-Tokens & Farbschema ---------- */
 
-a:hover {
-  color: #0a58ca;
-  text-decoration: none;
-}
+:root {
+  /* Rohwerte für hell und dunkel */
+  --color-bg-light: #fff;
+  --color-bg-dark: #212121;
+  --color-text-light: #000;
+  --color-text-dark: #eee;
+  --color-link-light: #0a58ca;
+  --color-link-dark: #82aeef;
+  --color-link-hover-light: #084298;
+  --color-link-hover-dark: #afbbcc;
+  --color-icon-light: #6c757d;
+  --color-icon-dark: #a0a7ae;
+  --color-icon-hover-light: #565e64;
+  --color-icon-hover-dark: #d0d4d8;
 
-img {
-  max-width: 100%;
-}
+  /* Fallback für Browser ohne light-dark() */
+  --color-bg: var(--color-bg-light);
+  --color-text: var(--color-text-light);
+  --color-link: var(--color-link-light);
+  --color-link-hover: var(--color-link-hover-light);
+  --color-icon: var(--color-icon-light);
+  --color-icon-hover: var(--color-icon-hover-light);
 
-main {
-  margin-top: 8vh;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: .75rem;
-  padding-right: .75rem;
-  max-width: 100%;
-  text-align: center;
-  font-size: calc(1.275rem + .3vw);
-}
-
-@media (min-width: 576px) {
-  main {
-    max-width: 540px;
+  @media (prefers-color-scheme: dark) {
+    --color-bg: var(--color-bg-dark);
+    --color-text: var(--color-text-dark);
+    --color-link: var(--color-link-dark);
+    --color-link-hover: var(--color-link-hover-dark);
+    --color-icon: var(--color-icon-dark);
+    --color-icon-hover: var(--color-icon-hover-dark);
   }
-}
 
-@media (min-width: 768px) {
-  main {
-    max-width: 720px;
+  @supports (color: light-dark(white, black)) {
+    --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
+    --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+    --color-link: light-dark(var(--color-link-light), var(--color-link-dark));
+    --color-link-hover: light-dark(var(--color-link-hover-light), var(--color-link-hover-dark));
+    --color-icon: light-dark(var(--color-icon-light), var(--color-icon-dark));
+    --color-icon-hover: light-dark(var(--color-icon-hover-light), var(--color-icon-hover-dark));
   }
+
+  --font-body: system-ui, sans-serif;
+  --space-s: 1rem;
+  --space-m: 2rem;
+
+  color-scheme: light dark;
 }
 
-@media (min-width: 992px) {
-  main {
-    max-width: 960px;
-  }
-}
+/* ---------- Reset ---------- */
 
-@media (min-width: 1200px) {
-  main {
-    max-width: 1140px;
-  }
-}
-
-@media (min-width: 1400px) {
-  main {
-    max-width: 1320px;
-  }
-}
-
-/* Startseite */
-.avatar {
-  border-radius: 50%;
-  margin-bottom: 2rem;
-}
-
-/* Footer */
-footer .social-links {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-}
-
-footer .social-links li:not(:first-child) {
-  margin-left: 1rem;
-}
-
-footer .social-links a {
-  color: #6c757d;
-}
-
-footer .social-links a:hover {
-  color: #565e64;
-}
-
-/* Dark Mode */
-@media (prefers-color-scheme: dark) {
-  html,
+@layer reset {
   body {
-    background-color: #212121;
-    color: #eee;
+    margin: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  img {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+/* ---------- Grundstile ---------- */
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    line-height: 1.5;
+    background-color: var(--color-bg);
+    color: var(--color-text);
   }
 
   a {
-    color: #82aeef;
+    color: var(--color-link);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--color-link-hover);
+    }
   }
 
-  a:hover {
-    color: #afbbcc;
+  h1 {
+    font-size: inherit;
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Komponenten ---------- */
+
+@layer components {
+  main {
+    box-sizing: border-box;
+    max-inline-size: 70ch;
+    margin-block-start: 8vh;
+    margin-inline: auto;
+    padding-inline: 0.75rem;
+    text-align: center;
+    font-size: clamp(1.25rem, 1.15rem + 0.3vw, 1.5rem);
+
+    & p,
+    & h1 {
+      margin-block: 0 var(--space-s);
+    }
+  }
+
+  .avatar {
+    margin-inline: auto;
+    margin-block-end: var(--space-m);
+    border-radius: 50%;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-s);
+    margin-block: var(--space-m);
+    padding: 0;
+    list-style: none;
+
+    & a {
+      display: block;
+      color: var(--color-icon);
+
+      &:hover {
+        color: var(--color-icon-hover);
+      }
+    }
   }
 }
